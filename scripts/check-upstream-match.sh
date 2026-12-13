@@ -23,8 +23,10 @@ node=$(sed -n 's/^FROM node:\([0-9]*\)-.*/\1/p' Dockerfile | head -1)
 
 raw="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/dsh-v$dsh"
 up_pnpm=$(curl -fsSL --retry 3 "$raw/package.json" | jq -r '.packageManager // ""' | sed -n 's/^pnpm@\([^+]*\).*/\1/p')
+# The value is a version, possibly with a range prefix (^, ~, >, >=, <, <=, =) or a
+# trailing .x/.x wildcard: strip everything up to the leading digits and read the major.
 up_node=$(curl -fsSL --retry 3 "$raw/.github/workflows/ci-master.yml" \
-  | sed -n "s/^[[:space:]]*PRIMARY_NODE_VERSION:[[:space:]]*['\"]\{0,1\}\([0-9]*\).*/\1/p" | head -1)
+  | sed -n "s/^[[:space:]]*PRIMARY_NODE_VERSION:[[:space:]]*['\"]\{0,1\}[\^~><= ]*\([0-9][0-9]*\).*/\1/p" | head -1)
 case "$up_pnpm" in ""|*[!0-9A-Za-z.-]*) echo "cannot read upstream's pnpm at dsh-v$dsh: '$up_pnpm'" >&2; exit 1 ;; esac
 case "$up_node" in ""|*[!0-9]*) echo "cannot read upstream's Node.js major at dsh-v$dsh: '$up_node'" >&2; exit 1 ;; esac
 
