@@ -17,8 +17,8 @@
 # -r<n>. `latest` moves only when this run carries the highest tag of the whole
 # series, ordered by semver (scripts/tags.mjs).
 #
-# Upstream ships no GitHub "latest" release, only prereleases on `dsh-v*` tags,
-# so the release body quotes the notes of the `dsh-v<version>` tag, if any.
+# Upstream marks its releases on `dsh-v*` tags as prereleases, so the release
+# body quotes the notes of the `dsh-v<version>` tag, if any.
 #
 # Secrets (Repo Settings > Secrets and Variables > Actions):
 #   DOCKERHUB_TOKEN     Docker Hub access token with Read & Write scope
@@ -408,9 +408,9 @@ jobs:
             cat "$NOTES"
           } > "$BODY"
 
-          # Upstream is prerelease-only, so ours is too, and it is never marked latest.
-          FLAGS=(--latest)
-          case "$VERSION" in *-*) FLAGS=(--prerelease --latest=false) ;; esac
+          # Publish as a regular release marked latest, even when the version
+          # carries an upstream prerelease suffix (rc, alpha).
+          FLAGS=(--prerelease=false --latest)
 
           # One release per upstream version, pointing at its HIGHEST source tag.
           HIGHEST=$(git ls-remote --tags origin | awk '{sub(/^refs\/tags\//,"",$2); print $2}' \

@@ -233,8 +233,8 @@ build run's commit, so the job holding a write token runs only code already on `
    tags are then copied to `ghcr.io/0x1917/deepseek-harness`, best effort: a GHCR outage ends
    in a warning, not a red run, because Docker Hub and the git tag are already final
 4. Creates the git source tag on the build run's commit (`v<ver>`, or `v<ver>-r<n>`)
-5. Creates the GitHub release, quoting upstream's notes for `dsh-v<ver>` with contributor
-   handles defused, marked as a prerelease when the version is one
+5. Creates the GitHub release as the latest release (never a prerelease), quoting upstream's
+   notes for `dsh-v<ver>` with contributor handles defused
 
 Two manual paths:
 
