@@ -52,7 +52,7 @@ RUN apt-get update                              \
 # uv and uvx, from Astral's published image (Renovate bumps the tag and pins its digest).
 # Python tools then run as `uvx <tool>`, and `uv python install` adds other Pythons, all
 # into /home/dsh without root.
-COPY --from=ghcr.io/astral-sh/uv:0.13.17@sha256:8378047194bd6f361220fb1a9af9cebb3f348ae967f2c7d5997d47fc3dd64fe9 /uv /uvx /usr/local/bin/
+COPY --from=ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f /uv /uvx /usr/local/bin/
 
 RUN npm install -g "@deepseek-ai/dsh@${DSH_VERSION}" "pnpm@${PNPM_VERSION}" \
  && npm cache clean --force
