@@ -1,7 +1,7 @@
 # The Node.js major upstream's CI tests (PRIMARY_NODE_VERSION), on the Debian release the
 # image's packages are chosen for. Lint fails when a dsh bump moves it; then run
 # scripts/check-upstream-match.sh --fix, which re-pins this line by digest.
-FROM node:24-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7
+FROM node:24-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6
 
 # The npm release this image is built from. Renovate bumps it from upstream's
 # dsh-v* git tags (renovate.json5).
