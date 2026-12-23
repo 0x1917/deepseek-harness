@@ -5,7 +5,7 @@ FROM node:24-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd
 
 # The npm release this image is built from. Renovate bumps it from upstream's
 # dsh-v* git tags (renovate.json5).
-ARG DSH_VERSION=0.3.0-rc.4
+ARG DSH_VERSION=0.3.0-rc.5
 
 # pnpm, which dsh runs to look up and install plugins (`dsh plugin`, the Web UI's plugin
 # installer). The image ships no corepack, so without it every plugin lookup fails with
